@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://bfhrgqdf0rwdc"]
+
+[ext_resource type="Texture2D" uid="uid://0ou37nxhpcmf" path="res://assets/Rocket.png" id="1_3341w"]
+[ext_resource type="Script" uid="uid://dph3mpqh3rqp" path="res://scripts/rocket.gd" id="1_dkv7l"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_n2icg"]
+size = Vector2(32, 56)
+
+[node name="Rocket" type="CharacterBody2D" unique_id=1958314661]
+scale = Vector2(2, 2)
+script = ExtResource("1_dkv7l")
+
+[node name="Pivot" type="Node2D" parent="." unique_id=1236917445]
+
+[node name="Rocket" type="Sprite2D" parent="Pivot" unique_id=636813323]
+texture = ExtResource("1_3341w")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=180414296]
+shape = SubResource("RectangleShape2D_n2icg")

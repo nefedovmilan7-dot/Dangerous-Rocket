@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://bg32xjarjyxhp"]
+
+[ext_resource type="Script" uid="uid://dt6rw1nx0qp1k" path="res://scripts/meteor.gd" id="1_pxso2"]
+[ext_resource type="Texture2D" uid="uid://cv3wpoy1aovfm" path="res://assets/Meteor.png" id="1_tcwo0"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_n2icg"]
+size = Vector2(52, 34)
+
+[node name="Meteor" type="Area2D" unique_id=435109288]
+scale = Vector2(2, 2)
+script = ExtResource("1_pxso2")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=604634431]
+shape = SubResource("RectangleShape2D_n2icg")
+
+[node name="Meteor" type="Sprite2D" parent="." unique_id=1302502687]
+texture = ExtResource("1_tcwo0")
+
+[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="." unique_id=1169583787]
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="screen_exited" from="VisibleOnScreenNotifier2D" to="." method="_on_visible_on_screen_notifier_2d_screen_exited"]

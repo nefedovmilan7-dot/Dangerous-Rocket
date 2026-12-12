@@ -1,0 +1,123 @@
+[gd_scene format=3 uid="uid://c83flf7isd8o0"]
+
+[ext_resource type="Script" uid="uid://bap7fktt1k5gx" path="res://scripts/game.gd" id="1_lnu2h"]
+[ext_resource type="PackedScene" uid="uid://bfhrgqdf0rwdc" path="res://scenes/rocket.tscn" id="1_uwrxv"]
+[ext_resource type="Texture2D" uid="uid://7qc2g5basmut" path="res://assets/Backrop.png" id="1_yqjtg"]
+[ext_resource type="PackedScene" uid="uid://u0nygvi5b2d1" path="res://scenes/orb.tscn" id="2_iywne"]
+[ext_resource type="PackedScene" uid="uid://bg32xjarjyxhp" path="res://scenes/meteor.tscn" id="3_p57ef"]
+[ext_resource type="FontFile" uid="uid://bufsh0pd4h4eg" path="res://assets/Font.ttf" id="6_p57ef"]
+[ext_resource type="Shader" uid="uid://drj8nhv055dpu" path="res://scripts/pixelate.gdshader" id="7_u5sy4"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_8hj8i"]
+size = Vector2(9.5, 720)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_n2icg"]
+shader = ExtResource("7_u5sy4")
+shader_parameter/pixel_size = 4
+
+[node name="Game" type="Node2D" unique_id=740287621]
+position = Vector2(640, 361)
+script = ExtResource("1_lnu2h")
+orb_scene = ExtResource("2_iywne")
+meteor_scene = ExtResource("3_p57ef")
+
+[node name="Backdrop" type="Sprite2D" parent="." unique_id=1862753709]
+texture_repeat = 2
+position = Vector2(1, 0)
+texture = ExtResource("1_yqjtg")
+region_enabled = true
+region_rect = Rect2(80, 80, 1280, 720)
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1308705910]
+scale = Vector2(2, 2)
+limit_left = 0
+limit_right = 1280
+position_smoothing_enabled = true
+position_smoothing_speed = 100.0
+
+[node name="Rocket" parent="." unique_id=1958314661 instance=ExtResource("1_uwrxv")]
+position = Vector2(0, 286)
+
+[node name="Walls" type="Node2D" parent="." unique_id=1464974428]
+
+[node name="Left" type="StaticBody2D" parent="Walls" unique_id=1450397037]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/Left" unique_id=1480522736]
+position = Vector2(-635, 0)
+shape = SubResource("RectangleShape2D_8hj8i")
+
+[node name="Right" type="StaticBody2D" parent="Walls/Left" unique_id=1437207762]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/Left/Right" unique_id=1721967654]
+position = Vector2(635.25, 0)
+shape = SubResource("RectangleShape2D_8hj8i")
+
+[node name="Timers" type="Node2D" parent="." unique_id=351379231]
+
+[node name="OrbTimer" type="Timer" parent="Timers" unique_id=675048595]
+autostart = true
+
+[node name="MeteorTimer" type="Timer" parent="Timers" unique_id=1404875479]
+wait_time = 0.5
+autostart = true
+
+[node name="HUD" type="CanvasLayer" parent="." unique_id=1021863306]
+
+[node name="ScoreLabel" type="Label" parent="HUD" unique_id=1735250525]
+offset_left = 16.0
+offset_top = -3.0
+offset_right = 295.0
+offset_bottom = 172.0
+theme_override_fonts/font = ExtResource("6_p57ef")
+theme_override_font_sizes/font_size = 64
+text = "67"
+
+[node name="GameOverPanel" type="Panel" parent="HUD" unique_id=1365006490]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -262.0
+offset_top = -253.5
+offset_right = 262.0
+offset_bottom = 253.5
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="GameOverLabel" type="Label" parent="HUD/GameOverPanel" unique_id=1247300983]
+layout_mode = 0
+offset_left = -137.0
+offset_top = -78.5
+offset_right = 681.0
+offset_bottom = 229.5
+theme_override_fonts/font = ExtResource("6_p57ef")
+theme_override_font_sizes/font_size = 200
+text = "you died"
+horizontal_alignment = 1
+
+[node name="RestartButton" type="Button" parent="HUD/GameOverPanel" unique_id=797520913]
+layout_mode = 0
+offset_left = 31.0
+offset_top = 195.5
+offset_right = 499.0
+offset_bottom = 484.5
+theme_override_fonts/font = ExtResource("6_p57ef")
+theme_override_font_sizes/font_size = 128
+text = "restart"
+autowrap_mode = 3
+
+[node name="PixelLayer" type="CanvasLayer" parent="." unique_id=1995760242]
+
+[node name="ColorRect" type="ColorRect" parent="PixelLayer" unique_id=1577211779]
+material = SubResource("ShaderMaterial_n2icg")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[connection signal="timeout" from="Timers/OrbTimer" to="." method="_on_orb_timer_timeout"]
+[connection signal="timeout" from="Timers/MeteorTimer" to="." method="_on_meteor_timer_timeout"]
+[connection signal="pressed" from="HUD/GameOverPanel/RestartButton" to="." method="_on_restart_button_pressed"]
